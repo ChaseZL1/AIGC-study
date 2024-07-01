@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>即时显示当前日期与时间</title>
+  <style>
+    body {
+      text-align:center;
+      font-family:Arial,sans-serif;
+      font-size:24px;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="current-date-time"></h1>
+  <script>
+    function updateCurrentDateTime() {
+      // 获取当前的日期与时间，并格式化输出
+      var currentDate = new Date().toLocaleDateString();
+      var currentTime = new Date().toLocaleTimeString();
+      var fullDateTime = currentDate + " " + currentTime;
+      // 更新页面上的显示
+      document.getElementById("current-date-time").innerHTML = fullDateTime;
+    }
+    // 每隔1秒更新一次日期与时间
+    setInterval(updateCurrentDateTime, 1000);
+  </script>
+</body>
+</html>

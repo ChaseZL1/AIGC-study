@@ -22,10 +22,7 @@ var merge = function(nums1,m,nums2,n){
         }
         if(j>=0){
             nums1[j]=nums2[j]
-            console.log(j);
             j--
-            
-            console.log(nums1);
         }else{
             nums1[i]=nums3[i]
             i--
