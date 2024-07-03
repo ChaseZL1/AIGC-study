@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .show{
+            width: 100px;
+            height: 100px;
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    <script>
+        let container = document.getElementById('container');
+        
+        // // 重排 回流 
+        // container.style.width = '100px'
+        // container.style.height = '200px'
+        // // 重绘 
+        // container.style.backgroundColor ='green'
+
+        container.classList.add('show');
+
+        // let content = ''
+        //文档碎片 可以像真实DOM一样去挂载节点
+        // let content = document.createDocumentFragment();
+        // for ( var count = 0; count < 1000 ; count++ ){
+
+        //     let oSpan = document.createElement('span');
+        //     oSpan.innerHTML = '测试';
+        //     container.appendChild(oSpan);
+        //     //执行很快
+        //     // content += '<span>测试</span>'; //将字符串打包
+        //     // document.getElementById('container').innerHTML += '<span>测试</span>'; //频繁得在渲染引擎和JS引擎中穿梭 
+        // }
+        // // container.innerHTML = content;
+        // // 这个会慢 只做了一次将文档节点挂上去，交接 挂载完成之后自动消失
+        // container.appendChild(content)
+        
+    </script>
+</body>
+</html>

@@ -25,7 +25,7 @@ class AppHeader extends Component {
             setInterval(()=>this.changeEmoji(),5000);
         }
         componentDidUpdate(){
-            console.log('update',this.state.emoji);
+            console.log('update',this.state.emoji); 
         }
 
         //方法
