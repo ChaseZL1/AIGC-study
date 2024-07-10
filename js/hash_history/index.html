@@ -63,10 +63,10 @@
         router.registerIndex(()=>container.innerHTML ='我是首页') //面试关键点
         router.register('/page1',()=>container.innerHTML ='我是Page1')
         router.register('/page2',function(){
-            console.log(this,this.routes);
+            // console.log(this,this.routes);
             container.innerHTML ='我是Page2'})
         router.register('/page3',()=>container.innerHTML ='我是Page3')
-        console.log(router.routes);
+        // console.log(router.routes);
         router.load()
     </script>
 </body>
