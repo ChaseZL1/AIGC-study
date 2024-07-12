@@ -25,7 +25,7 @@
    let width = ref(props.value)
     let fontwidth = computed(()=>`width:${width.value}em;`);
 
-   let rate = computed (()=>"★★★★★☆☆☆☆☆".slice(5-props.value,10-props.value))
+//    let rate = computed (()=>"★★★★★☆☆☆☆☆".slice(5-props.value,10-props.value))
 
    let themeObj ={
     orange:'#fa541c',
