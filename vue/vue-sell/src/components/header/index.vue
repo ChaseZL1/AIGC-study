@@ -1,8 +1,8 @@
 <template>
-    <div class="header">
+    <div class="header" @click="showDetail = true">
         <div class="content-wrapper">
             <div class="avatar">
-                <img :src="sellerData.avatar" alt="">
+                <img :src="seller.avatar" alt="">
             </div>
             <div class="content">
                 <div class="title">
@@ -10,43 +10,53 @@
 
                     </span>
                     <span class="name">
-                        {{ sellerData.name }}
+                        {{ seller.name }}
                     </span>
                 </div>
                 <div class="description">
-                    {{ sellerData.description }}/{{ sellerData.deliveryTime }}分钟送达
+                    {{ seller.description }}/{{ seller.deliveryTime }}分钟送达
                 </div>
-                <div class="support">
-                    <SupportIcon :type="sellerData.supports[0].type" size="1"/>
-                     <span class="text">{{sellerData.supports[0].description}}</span>
+                <div class="support" v-if="seller.supports">
+                    <SupportIcon :type="/*seller.supports && */seller.supports[0].type" size="1"/>
+                     <span class="text">{{/*seller.supports && */seller.supports[0].description}}</span>
                 </div>
             </div>
             <div class="support-count">
-                <span class="count">{{sellerData.supports.length}}个</span>
+                <span class="count">{{seller.supports && seller.supports.length}}个</span>
                 <i class="iconfont icon-youjiantou2"></i>
             </div>
         </div>
         <div class="bulletion-wrapper">
             <span class="bulletion-title"></span>
-            <span class="bulletion-text">{{ sellerData.bulletin }}</span>
+            <span class="bulletion-text">{{ seller.bulletin }}</span>
             <i class="iconfont icon-youjiantou2"></i>
         </div>
         <div class="bg"></div>
+        <!-- detail -->
+        <HeaderDetail v-show="showDetail" @hide="handle" :seller="seller"/>
     </div>
+    
 </template>
 
 <script setup>
 import SupportIcon from '@/components/support-ico/index.vue'
-import {ref,defineProps} from 'vue'
+import {ref,defineProps, computed} from 'vue'
+import HeaderDetail from '@/components/header-detail/Index.vue'
+
+let showDetail = ref(false)
+
+const handle = (e) =>{
+    showDetail.value = e
+}
 
 const props = defineProps({
-  sellerData: {
+  seller: {
     type: Object,
     default: () => ({})
   }
 })
-const bg = '${props.sellerData.avatar}'
 
+const bg = computed(()=>`url('${props.seller.avatar}')`)
 </script>
 
 <style lang="less" scoped>

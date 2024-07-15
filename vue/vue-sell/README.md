@@ -11,3 +11,6 @@
     http://192.168.3.1:5173/home 网络协议+ip地址+端口+URL
     协议，域名，端口都相同才叫同源 
     
+offsetHeight    算边框的高度
+clientHeight 容器不算边框的高度
+动态绑定 class
