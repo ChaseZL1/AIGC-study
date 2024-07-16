@@ -33,14 +33,6 @@
         - transition 支持 class 特性 animate-tada
         enter-active-class leave-active-class
         
-
-
-
-
-
-
-
-
 - opacity 和 display:none 的区别
 
 - transform 变基

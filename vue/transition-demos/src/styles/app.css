@@ -73,6 +73,7 @@ label {
 
 .pulse-enter-active {
     animation: pulse 1s
+    
 }
 
 .pulse-leave-active {
