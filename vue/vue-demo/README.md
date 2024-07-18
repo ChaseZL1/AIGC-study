@@ -5,7 +5,6 @@
 - 把数据收归于中央
     归财务管 要用钱向财务申请 按规定申请 
 
-
 - npm i vuex
     插件 install use
 - 读状态
@@ -21,5 +20,5 @@ export default createStore ->const store = useStore()
 
 
 App.vue中提交申请store.dispatch('increment')
-index.js中将修改提交给mutations
+index.js中actions将修改提交给mutations
 mutations中执行修改
