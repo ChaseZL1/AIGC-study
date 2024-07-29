@@ -2,6 +2,7 @@ import { createRouter,createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
+import { usePermissStore } from '../store/permiss'
 
 const routes =[
     {
@@ -82,16 +83,16 @@ const router = createRouter({
 })
 
 router.beforeEach((to,from,next)=>{
+
     NProgress.start()  // 开始进度条
     document.title = to.meta.title //更改页面名称 这个一定要有
-    const role = localStorage.getItem('ms_name') || 'admin';
-    const permiss = {
-        'admin':['11','12'],
-        'user':['11']
-    }
+    const role = localStorage.getItem('ms_name');
+    const permissStore =  usePermissStore();
+
     if( !role && to.meta.noAuth !== true){
         next('/login')
-    }else if(typeof to.meta.permiss  == 'String' && !permiss[role].includes(to.meta.permiss)){
+    }else if(typeof to.meta.permiss  == 'String' 
+        && !permissStore.key.includes(to.meta.permiss)){
         next('/403')
     }else{
         next() // 不需要登录或者登录了有相应的权限的页面

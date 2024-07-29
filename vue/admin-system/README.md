@@ -48,6 +48,7 @@
         地址栏切换
         useRouter push pop go(-1)
 
+
 - ElForm 的用法
     - ElementPlus UI组件库的Form 组件
     - ElForm ElFormItem ElInput ElCheckbox 
@@ -59,6 +60,30 @@
     - 提交 -> 反馈成功或者失败 -> 跳转
 
 
+- pinia 
+    - 状态管理
+    - 比 vuex 更年轻更好用
+    - app.use(createPinia())
+    - 
+
+
+- 全局状态设计
+    - collapse 状态 true||false 
+        - 窄屏的pad 
+    - permiss 权限状态
+        - 跨组件层级访问是常态
+        - key，defaultList
+        - defaultList 可用于计算 login.vue ms_name this.handle_set key
+        - router.js 403
+        - 任何需要校验权限的地方
+
+- Objecct.entries 的用法和应用场景
+    - es6 新增的遍历对象方法
+    - Object.keys() Object.valus 的基础上将 key,value 作为一个数组的1，2项返回二维数组
+    - app.component 全局声明组0件的时候 一次性的把ElementPlus/icon 全部注册 
+    - for of + 展开运算符 就完成了组件的全局注册
+    - ElementPlus 设计得很好，个人开发者可能用icons，企业一般会有自己的icon
+        ElementPlus 将icons拆开，更轻，同时也提供了定制性 
 
 
 npm i nprogress
@@ -70,4 +95,9 @@ NProgress.done()  // 结束进度条
 <el-form size="large" :model="param" :rules="rules"> ->
 <el-form-item prop="username"> ->
 const rules 
+ 
+
+npm i @element-plus/icons-vue
+import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+
  

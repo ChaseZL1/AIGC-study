@@ -50,8 +50,10 @@
 import { reactive,ref } from 'vue';
 import { ElMessage } from 'element-plus';
 import {useRouter} from 'vue-router'
+import { usePermissStore } from '../store/permiss'
 
 const router = useRouter();
+const permissStore = usePermissStore();
 
 const login = ref(null)  //绑定form元素
 const submitForm = (formEl) =>{
@@ -60,7 +62,9 @@ const submitForm = (formEl) =>{
         if(valid){
             // console.log('//');
             ElMessage.success('登录成功');
-            localStorage.setItem('ms_name')
+            localStorage.setItem('ms_name', param.username)
+            const keys = permissStore.defaultList[param.username];
+            permissStore.handleSet(Keys);
             //跳转到首页
             router.push('/')
         }else{
