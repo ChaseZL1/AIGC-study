@@ -1,41 +1,39 @@
 <template>
     <div class="note-list">
         <ul>
-            <li >
+            <li v-for="item in noteList":key="item.id" @click="goNoteDetail(item.id)">
                 <div class="img">
-                    <img src="" alt="">
+                    <img :src="item.head_img" alt="">
                 </div>
-                <div class="time">2024-07-29</div>
-                <div class="title">标题</div>
-            </li>
-            <li >
-                <div class="img">
-                    <img src="" alt="">
-                </div>
-                <div class="time">2024-07-29</div>
-                <div class="title">标题</div>
-            </li>
-            <li >
-                <div class="img">
-                    <img src="" alt="">
-                </div>
-                <div class="time">2024-07-29</div>
-                <div class="title">标题</div>
+                <div class="time">{{ item.c_time }}</div>
+                <div class="title">{{ item.title }}</div>
             </li>
         </ul>
     </div>
 </template>
 
 <script setup>
-    import { useRoute } from 'vue-router';
+    import { useRoute,useRouter } from 'vue-router';
     import axios from '@/api';
+    import {ref} from 'vue'
     const route = useRoute();
+    const router = useRouter();
+    const noteList = ref([])
     console.log(route);
-    const res = await axios.get('/findNoteListByType',{
+    axios.get('/findNoteListByType',{
         params:{
             note_type:route.query.title
         }
+    }).then(res => {
+        console.log(res);
+        noteList.value = res.data
+    }).catch(err => {
+        console.log(err);
     })
+    
+    const goNoteDetail = (id) => {
+        router.push({path:'/noteDetail',query:{id}});
+    }
 
 
 </script>
@@ -56,6 +54,7 @@
                     width: 100%;
                     height: 4rem;
                     border-radius: 0.27rem;
+                    overflow: hidden;
                     img{
                         width: 100%;
                         height: 100%;

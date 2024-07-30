@@ -19,6 +19,7 @@ function verify(){
             // console.log(decoded);
             if(decoded.id){ //有id则合法
                 ctx.userId = decoded.id
+                ctx.nickname = decoded.nickname
                 await next()
             }
             }catch(error){

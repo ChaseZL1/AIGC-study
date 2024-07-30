@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { Button,Toast } from 'vant';
-import { Form, Field,CellGroup,Icon } from 'vant';
+import { Form, Field,CellGroup,Icon,Uploader,Picker,Popup  } from 'vant';
 
 import App from './App.vue'
 import router from './router'
@@ -20,5 +20,8 @@ app.use(Field)
 app.use(CellGroup)
 app.use(Icon)
 app.use(Toast)
+app.use(Uploader)
+app.use(Picker)
+app.use(Popup)
 
 app.mount('#app')
