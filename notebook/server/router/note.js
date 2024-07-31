@@ -79,9 +79,26 @@ router.post('/note-publish',jwt.verify(),async(ctx)=>{
             userId:ctx.userId,
             nickname:ctx.nickname
         })
-        console.log(res);
+        // console.log(res);
+        if(res.affectedRows) {
+            ctx.body = {
+                code: '800',
+                data: 'success',
+                msg: '发布成功'
+            }
+        }else{
+            ctx.body = {
+                code: '804',
+                data: 'failed',
+                msg: '发布失败'
+            }
+        }
     }catch(error){
-
+        ctx.body = {
+            code: '805',
+            data: error,
+            msg: '服务器异常'
+        }
     }
     
 })

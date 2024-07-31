@@ -6,7 +6,7 @@ const jwt = require('jsonwebtoken');
 const sign = (option) => {
     //参数 数据 私钥 时效
     return jwt.sign(option,'xxx',{
-        expiresIn : 24 * 60 * 60 
+        expiresIn : 86400
     })//加盐 
 }
 

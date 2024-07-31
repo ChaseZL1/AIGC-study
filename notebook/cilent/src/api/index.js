@@ -3,7 +3,7 @@ import { showToast } from 'vant';
 import router from '../router/index'
 
 //先设置根地址 方便项目部署
-axios.defaults.baseURL = 'http://localhost:3000'
+axios.defaults.baseURL = 'http://47.121.133.107:3000'
 
 //响应头 post
 axios.defaults.headers.post['Content-Type'] = 'application/json'
