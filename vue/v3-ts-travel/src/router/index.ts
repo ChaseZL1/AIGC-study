@@ -12,8 +12,18 @@ const rootRoutes :RouteRecordRaw[] = [
     {
         path:'/home',
         name:'Home',
-        component:() => import('../views/HomePage/HomePage.vue'),
-        
+        component:() => import('../views/Home/Home.vue'),
+        meta:{
+            cache:true,
+        },
+    },
+    {
+        path: 'discount',
+        name: 'Discount',
+        meta: {
+            cache: false,
+        },
+        component: () => import('../views/Discount/Discount.vue')
     }
 ]
 
@@ -24,7 +34,13 @@ const routes :RouteRecordRaw[] = [
         component:() => import('../views/TheRoot.vue'),
         redirect:'/home',
         children:rootRoutes,
+    },
+    {
+        path:'/login',
+        name:'Login',
+        component:() => import('@/views/Login.vue'),
     }
+
 ]
 
 const router = createRouter({

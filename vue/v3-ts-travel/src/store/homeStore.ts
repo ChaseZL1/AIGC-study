@@ -4,7 +4,7 @@ import {ref} from 'vue'
 //让面试官问出 es6 module 问题 
 import type { 
     HomeTopBarItem,
-    recentlyViewedState,
+    RecentlyViewItem,
 } from "../types/home"
 
 
@@ -56,7 +56,7 @@ export const useHomeStore = defineStore('home',() =>{
           },
     ])
 
-    const recentlyViewedState = ref<recentlyViewedState[]>([
+    const recentlyViewedState = ref<RecentlyViewItem[]>([
         {
             title: "曼谷 & 芭达雅景点通票",
             cover:

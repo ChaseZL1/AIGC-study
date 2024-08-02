@@ -1,6 +1,7 @@
 <template>
     <div>
-        HomePage
+        Discount
+        <input />
     </div>
 </template>
 
