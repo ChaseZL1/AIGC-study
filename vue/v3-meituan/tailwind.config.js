@@ -1,0 +1,10 @@
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,vue,jsx,tsx}"  //* 模糊匹配 ** 所有 任何层级
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}

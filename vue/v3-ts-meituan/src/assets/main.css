@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'my-icon';
+    src: url('//at.alicdn.com/t/c/font_4642309_narktdek9ij.css') format('truetype');
+  }
+
+  .my-icon {
+    font-family: 'my-icon';
+  }
+  
+  .my-icon-extra::before {
+    content: 'icon-elemo';
+  }

@@ -136,6 +136,7 @@ van-tabbar 可以用来做导航栏
     - vant 
     - hmtl5
     - pinia toRefs() 流程
+        npm i vue-router pinia
     - 项目架构
         - src 开发目录
             - router
