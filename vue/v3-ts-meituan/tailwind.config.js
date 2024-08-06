@@ -5,7 +5,12 @@ export default {
     "./src/**/*.{js,vue,jsx,tsx,ts}"  //* 模糊匹配 ** 所有 任何层级
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily:{
+        'myfont':['MyFont','sans-serif'],
+      }
+
+    },
   },
   plugins: [],
 }

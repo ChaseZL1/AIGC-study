@@ -2,15 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-    font-family: 'my-icon';
-    src: url('//at.alicdn.com/t/c/font_4642309_narktdek9ij.css') format('truetype');
-  }
 
-  .my-icon {
-    font-family: 'my-icon';
-  }
-  
-  .my-icon-extra::before {
-    content: 'icon-elemo';
-  }
+
+@font-face {
+  font-family: 'MyFont';
+  src: url('./MyFont1.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}

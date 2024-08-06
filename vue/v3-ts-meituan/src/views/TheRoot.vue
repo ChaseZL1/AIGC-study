@@ -6,8 +6,8 @@
                 <component :is="Component" />
             </keep-alive>            
         </router-view>
-        <div class="footer h-12">
-            <TabBar class="fixed bottom-0" />
+        <div class="footer h-12  font-myfont ">
+            <TabBar class="fixed bottom-0 border-t border-t-2  border-gray-900 " />
         </div>
     </div>
 </template>
@@ -29,6 +29,8 @@ const cachedComponents = computed(()=>{
 
 </script>
 
-<style lang="scss" scoped>
-
+<style lang="css" scoped>
+    :deep(.van-tabbar-item__text){
+         font-size:20px
+    }
 </style>
