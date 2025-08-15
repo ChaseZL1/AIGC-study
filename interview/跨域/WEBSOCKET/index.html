@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <script>
+         const xhr = new XMLHttpRequest();
+        xhr.open('GET', 'http://localhost:3000')
+        xhr.send();
+        xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            console.log(xhr.responseText);
+            
+        }
+        }
+    </script> -->
+   
+
+    <script>
+        function web_Socket(url){
+            return new Promise((resolve)=>{
+                const socket = new WebSocket(url);
+                socket.onopen = () => {
+                    socket.send()
+                }
+                socket.onmessage = (res) => {
+                    resolve(res.data)
+                }
+            })
+        }
+        web_Socket('ws://localhost:3000').then(data=>{
+            console.log(data);
+            
+        })
+    </script>
+
+
+</body>
+</html>

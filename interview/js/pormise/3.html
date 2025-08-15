@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="pepos"></ul>
+    <button type="button" id="btn">加载</button>
+    <script> 
+        document.getElementById('btn').addEventListener('click',()=>{
+            console.log('clicked');
+            
+        })
+        //网络请求 异步任务
+        //事件 网页加载的一个事件 资源加载完了
+        // async 声明函数是async函数 
+        // await 等到右边的异步任务执行完 异步变同步
+        document.addEventListener('DOMContentLoaded',async()=>{
+            // console.log('DOMContentLoaded');
+            // DOM ready 之后 可以尽快发送请求
+            const res = await ('http://api.github.com/users/yushunwu/repos')
+            const data = await res.json()
+                console.log(data);
+                document.getElementById('repos').innerHTML = data.map(item=>{
+                    return `<li>
+                        <a href="${item.html_url}">${item.name}</a>
+
+                        </li>`
+                }).join('')})
+        window.onload = function(){
+            console.log('onload');
+            
+        }
+    </script>
+</body>
+</html>

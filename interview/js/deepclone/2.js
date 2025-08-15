@@ -1,0 +1,12 @@
+const target ={
+    a:1,
+    b:2
+}
+const source ={
+    b:3,
+    d:4
+}
+const newTarget = Object.assign(target,source)
+console.log(newTarget)
+
+
